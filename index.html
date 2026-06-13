@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARUTHI TOOLING | Precision Engineering & Machining Solutions</title>
+    <meta name="description" content="MARUTHI TOOLING provides high-precision surface grinding, milling, jig boring, and VMC machining services. High quality tool design and manufacturing.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme locked">
+    <!-- Background Glows -->
+    <div class="glow-bg glow-primary" id="glow-1"></div>
+    <div class="glow-bg glow-secondary" id="glow-2"></div>
+
+    <!-- Simulated SMS Notification Portal -->
+    <div class="sms-portal" id="sms-notification" aria-live="assertive">
+        <div class="sms-header">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>MESSAGES</span>
+            <span class="sms-time">Just now</span>
+        </div>
+        <div class="sms-body">
+            <strong class="sms-sender">MARUTHI TOOLING OTP</strong>
+            <p class="sms-text" id="sms-otp-text">Your verification code is 5824.</p>
+        </div>
+    </div>
+    <head>
+  <meta name="google-site-verification" content="YOUR_CODE_HERE">
+   </head>
+    <!-- ==========================================================================
+       LOGIN GATE (FIRST ENTRY SCREEN)
+       ========================================================================== */ -->
+    <div class="login-gate-overlay" id="login-gate">
+        <div class="login-gate-container">
+            <!-- Left Branding Column -->
+            <div class="login-branding">
+                <div class="branding-content">
+                    <span class="brand-tag">MARUTHI TOOLING</span>
+                    <h1 class="brand-slogan">Precision Machining & Tooling Excellence</h1>
+                    <p class="brand-desc">Surface Grinding, Milling, Jig Boring, and high-performance VMC engineering systems.</p>
+                    <div class="brand-features">
+                        <div class="b-feat">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Sub-micron Tolerances</span>
+                        </div>
+                        <div class="b-feat">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>ISO Certified Operations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Login Form Column -->
+            <div class="login-box">
+                <div class="login-box-header">
+                    <span class="logo-accent">&lt;</span>MARUTHI<span class="logo-accent">.T /&gt;</span>
+                    <h2>Authentication Gateway</h2>
+                    <p>Select your login method to enter the portal.</p>
+                </div>
+                
+                <div class="login-tabs">
+                    <button class="login-tab-btn active" id="tab-user-login-btn">User Login</button>
+                    <button class="login-tab-btn" id="tab-admin-login-btn">Admin Login</button>
+                </div>
+
+                <!-- User Login Form (OTP) -->
+                <div class="login-pane active" id="pane-user-login">
+                    <form class="gate-form" id="user-otp-form" novalidate>
+                        <!-- Mobile input step -->
+                        <div class="form-step active" id="user-step-mobile">
+                            <div class="form-group">
+                                <input type="tel" id="login-mobile" class="form-input" required placeholder=" " pattern="[0-9]{10}">
+                                <label for="login-mobile" class="form-label">Mobile Number (10 digits)</label>
+                                <span class="error-msg" id="mobile-error">Enter a valid 10-digit mobile number.</span>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-block btn-icon" id="btn-request-otp">
+                                <span>Get OTP Code</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            </button>
+                        </div>
+                        
+                        <!-- OTP code verification step -->
+                        <div class="form-step" id="user-step-otp">
+                            <p class="step-info-text">An OTP has been sent via SMS to your mobile messaging app. Please enter it below.</p>
+                            <div class="form-group">
+                                <input type="text" id="login-otp" class="form-input" required placeholder=" " maxlength="4">
+                                <label for="login-otp" class="form-label">Enter 4-Digit OTP</label>
+                                <span class="error-msg" id="otp-error">Incorrect verification code.</span>
+                            </div>
+                            <div class="otp-buttons-row">
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-back-to-mobile">Back</button>
+                                <button type="submit" class="btn btn-primary btn-sm btn-icon" id="btn-verify-otp">
+                                    <span>Verify & Login</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Admin Login Form -->
+                <div class="login-pane" id="pane-admin-login">
+                    <form class="gate-form" id="admin-credentials-form" novalidate>
+                        <div class="form-group">
+                            <input type="text" id="admin-username" class="form-input" required placeholder=" ">
+                            <label for="admin-username" class="form-label">Username</label>
+                            <span class="error-msg" id="admin-user-error">Invalid username.</span>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="admin-password" class="form-input" required placeholder=" ">
+                            <label for="admin-password" class="form-label">Password</label>
+                            <span class="error-msg" id="admin-pass-error">Incorrect password.</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-icon" id="btn-admin-submit">
+                            <span>Admin Login</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       MAIN PORTAL CONTENT (SHOWN POST LOGIN)
+       ========================================================================== */ -->
+    <div class="main-portal-content" id="portal-content">
+        
+        <!-- Header / Navbar -->
+        <header class="navbar" id="main-nav">
+            <div class="nav-container">
+                <a href="#home" class="logo" id="nav-logo">
+                    <span class="logo-accent">&lt;</span>MARUTHI<span class="logo-accent">.T /&gt;</span>
+                </a>
+                <nav class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active" id="link-home">Home</a></li>
+                        <li><a href="#machines" class="nav-link" id="link-machines">Machines</a></li>
+                        <li><a href="#careers" class="nav-link" id="link-careers">Careers</a></li>
+                        <li><a href="#admin-panel" class="nav-link admin-only" id="link-admin-panel" style="display: none;">Admin Panel</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-actions">
+                    <!-- User status profile -->
+                    <span class="user-badge" id="logged-user-badge">User: Guest</span>
+                    <button class="logout-btn btn btn-outline btn-sm" id="btn-portal-logout">
+                        <span>Logout</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="hero-section section-padding">
+                <div class="hero-container container">
+                    <div class="hero-content">
+                        <span class="hero-tagline reveal-item" id="hero-tag">Welcome to the Industry Portal</span>
+                        <h1 class="hero-title reveal-item" id="hero-title">
+                            Next-Gen <span class="text-gradient brand-highlight">MARUTHI TOOLING</span>
+                        </h1>
+                        <p class="hero-desc reveal-item" id="hero-description">
+                            Custom design and high-precision manufacturing solutions. Specializing in advanced industrial surface grinding, milling, jig boring, and high-performance CNC VMC operations.
+                        </p>
+                        <div class="hero-ctas reveal-item" id="hero-ctas-div">
+                            <a href="#machines" class="btn btn-primary" id="hero-btn-work">Explore Our Machines</a>
+                            <a href="#careers" class="btn btn-outline" id="hero-btn-contact">Apply for Job</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual reveal-item" id="hero-visual-div">
+                        <div class="industrial-blueprint">
+                            <div class="grid-mesh"></div>
+                            <div class="bp-circle outer"></div>
+                            <div class="bp-circle inner"></div>
+                            <div class="bp-crosshairs"></div>
+                            <div class="bp-label">MARUTHI PRECISION AXIS</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Machines Catalog Section -->
+            <section id="machines" class="machines-section section-padding">
+                <div class="container">
+                    <div class="section-header reveal-item">
+                        <span class="section-tag">Machine Catalog</span>
+                        <h2 class="section-title">Our Manufacturing Facilities</h2>
+                        <div class="section-line"></div>
+                    </div>
+                    
+                    <div class="machines-grid reveal-item" id="machines-grid">
+                        <!-- Machine 1 -->
+                        <div class="machine-card" id="machine-grinding">
+                            <div class="machine-img-wrapper">
+                                <img src="assets/surface_grinding.png" alt="Surface Grinding Machine" class="machine-img">
+                            </div>
+                            <div class="machine-info">
+                                <span class="machine-num">01</span>
+                                <h3 class="machine-title">Surface Grinding</h3>
+                                <p class="machine-desc">Engineered for sub-micron surface finishing, high flat-plane accuracy, and polishing capabilities for hardened tool steel dies.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Machine 2 -->
+                        <div class="machine-card" id="machine-milling">
+                            <div class="machine-img-wrapper">
+                                <img src="assets/milling.png" alt="Milling Machine" class="machine-img">
+                            </div>
+                            <div class="machine-info">
+                                <span class="machine-num">02</span>
+                                <h3 class="machine-title">Milling</h3>
+                                <p class="machine-desc">Heavy-duty manual and automated vertical milling machines optimized for rapid material removal, roughing, and pocketing shapes.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Machine 3 -->
+                        <div class="machine-card" id="machine-jigbouring">
+                            <div class="machine-img-wrapper">
+                                <img src="assets/jig_boring.png" alt="Jig Boring Machine" class="machine-img">
+                            </div>
+                            <div class="machine-info">
+                                <span class="machine-num">03</span>
+                                <h3 class="machine-title">Jig Boring</h3>
+                                <p class="machine-desc">Highly precise coordinates boring systems for making locating jigs, fixtures, bushings, and locating pin alignments.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Machine 4 -->
+                        <div class="machine-card" id="machine-vmc">
+                            <div class="machine-img-wrapper">
+                                <img src="assets/vmc.png" alt="Vertical Machining Center" class="machine-img">
+                            </div>
+                            <div class="machine-info">
+                                <span class="machine-num">04</span>
+                                <h3 class="machine-title">VMC (Vertical Machining Center)</h3>
+                                <p class="machine-desc">Multi-axis high-speed vertical CNC machining centers. Delivers high speed drilling, contouring, and 3D metal shaping.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Careers / Job Application Section -->
+            <section id="careers" class="careers-section section-padding">
+                <div class="container">
+                    <div class="section-header reveal-item">
+                        <span class="section-tag">Join Our Team</span>
+                        <h2 class="section-title">Apply For Job</h2>
+                        <div class="section-line"></div>
+                    </div>
+                    
+                    <div class="careers-grid">
+                        <div class="careers-info reveal-item" id="careers-info-col">
+                            <h3 class="careers-heading">Work With MARUTHI TOOLING</h3>
+                            <p class="careers-desc">We are always searching for experienced technicians, CNC operators, tool & die makers, and mechanical engineers. Fill out the application form with your details and upload your PDF format resume.</p>
+                            
+                            <div class="career-requirements">
+                                <h4>General Hiring Requirements:</h4>
+                                <ul>
+                                    <li>Experience operating Grinding, Milling or VMC centers.</li>
+                                    <li>Ability to interpret detailed engineering blueprints and CAD data.</li>
+                                    <li>Focus on micro-precision and component quality checks.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="careers-form-wrapper reveal-item" id="careers-form-col">
+                            <form class="careers-form" id="job-application-form" novalidate>
+                                <div class="form-row-2">
+                                    <div class="form-group">
+                                        <input type="text" id="app-name" class="form-input" required placeholder=" ">
+                                        <label for="app-name" class="form-label">Full Name</label>
+                                        <span class="error-msg" id="app-name-error">Please enter your name.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="email" id="app-email" class="form-input" required placeholder=" ">
+                                        <label for="app-email" class="form-label">Email Address</label>
+                                        <span class="error-msg" id="app-email-error">Please enter a valid email address.</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" id="app-mobile" class="form-input" required placeholder=" " pattern="[0-9]{10}">
+                                    <label for="app-mobile" class="form-label">Mobile Number (10 digits)</label>
+                                    <span class="error-msg" id="app-mobile-error">Please enter a valid 10-digit mobile number.</span>
+                                </div>
+                                <div class="form-group file-group">
+                                    <label class="file-label-text">Upload Resume (PDF format only)</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="file" id="app-resume" class="file-input-hidden" required accept=".pdf">
+                                        <div class="file-input-btn" id="resume-file-trigger">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                            <span id="resume-filename">Choose PDF Resume File...</span>
+                                        </div>
+                                    </div>
+                                    <span class="error-msg" id="app-resume-error">Please upload a valid PDF resume file.</span>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-block btn-icon" id="btn-app-submit">
+                                    <span>Submit Application</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </form>
+                            
+                            <!-- Application Success Message -->
+                            <div class="contact-success" id="app-success-msg" aria-live="polite">
+                                <div class="success-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <h3>Application Received</h3>
+                                <p>Thank you for applying to MARUTHI TOOLING. Our team will review your profile and get back to you shortly.</p>
+                                <button class="btn btn-outline btn-sm" id="btn-app-reset">Submit Another Application</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard Panel Section (Protected view) -->
+            <section id="admin-panel" class="admin-dashboard-section section-padding" style="display: none;">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-tag">Administration Console</span>
+                        <h2 class="section-title">Portal Overview</h2>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <!-- Statistics counters -->
+                    <div class="admin-stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="admin-stat-logins">0</span>
+                            <span class="stat-label">Total Logins</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="admin-stat-user-logins">0</span>
+                            <span class="stat-label">User Logins (OTP)</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="admin-stat-admin-logins">0</span>
+                            <span class="stat-label">Admin Sessions</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="admin-stat-apps">0</span>
+                            <span class="stat-label">Job Applications</span>
+                        </div>
+                    </div>
+
+                    <!-- Details logs grids -->
+                    <div class="admin-data-grids">
+                        <!-- Received Applications Split Screen (Enterprise look) -->
+                        <div class="data-panel app-tracking-panel">
+                            <h3>Applicant Tracking System (ATS)</h3>
+                            <div class="ats-split-container">
+                                <!-- Left side list column -->
+                                <div class="ats-list-col">
+                                    <div class="table-scroll-wrapper">
+                                        <table class="admin-table ats-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Applicant Name</th>
+                                                    <th>Mobile</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-apps-tbody">
+                                                <tr>
+                                                    <td colspan="3" class="table-empty">No applications submitted yet.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- Right side detail viewer column -->
+                                <div class="ats-detail-col" id="ats-detail-viewer">
+                                    <div class="detail-empty-state">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="pulse-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                        <h4>Application Profile Viewer</h4>
+                                        <p>Select an applicant from the table to view their full details, email, contact info, and download their PDF resume.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Login log table -->
+                        <div class="data-panel">
+                            <h3>Security Access Logs</h3>
+                            <div class="table-scroll-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>User Access Route</th>
+                                            <th>Identifier</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-login-logs-tbody">
+                                        <tr>
+                                            <td colspan="3" class="table-empty">No login events captured yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-container">
+                <p class="copyright">&copy; 2026 MARUTHI TOOLING. All rights reserved.</p>
+                <p class="footer-design">Precision Grinding & Manufacturing Portal</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
